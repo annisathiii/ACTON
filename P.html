@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACTON - Alumni Commitment Tracker for Nation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,600;1,400&family=Prompt:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #E5E5E5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Dashboard Canvas Container */
+        .dashboard-page {
+            position: relative;
+            width: 1280px;
+            height: 1024px;
+            background: #F4F4F4;
+            overflow: hidden;
+            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- HEADER SECTION --- */
+        .header-banner {
+            position: absolute;
+            width: 1225px;
+            height: 80px;
+            left: 17px;
+            top: 14px;
+            background: linear-gradient(90.78deg, #73AEED -21.29%, #2F5AA8 37.9%);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-container img {
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .brand-name {
+            font-family: 'Prompt';
+            font-weight: 700;
+            font-size: 32px;
+            letter-spacing: 0.05em;
+            color: #FFFFFF;
+        }
+
+        .btn-masuk-header {
+            width: 71.39px;
+            height: 40.5px;
+            background: #FFA62B;
+            border-radius: 8px;
+            border: none;
+            font-family: 'Prompt';
+            font-weight: 800;
+            font-size: 16px;
+            color: #F8F8F8;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .btn-masuk-header:hover {
+            background: #e59320;
+        }
+
+        /* --- HERO TITLE --- */
+        .hero-section {
+            position: absolute;
+            width: 100%;
+            top: 117px;
+            text-align: center;
+        }
+
+        .main-title {
+            font-family: 'Prompt';
+            font-weight: 700;
+            font-size: 40px;
+            line-height: 60px;
+            color: #2F5AA8;
+        }
+
+        .subtitle {
+            font-family: 'Poppins';
+            font-style: italic;
+            font-weight: 400;
+            font-size: 32px;
+            line-height: 48px;
+            letter-spacing: 0.1em;
+            color: #6B7280;
+            text-shadow: 0px 2px 8px rgba(0, 0, 0, 0.08);
+            margin-top: 5px;
+        }
+
+        /* --- STATS CARDS --- */
+        .card-alumni {
+            position: absolute;
+            width: 490.54px;
+            height: 155px;
+            left: 140px;
+            top: 235px;
+            background: linear-gradient(114.67deg, #73AEED 7.06%, #2F5AA8 149.55%);
+            box-shadow: 0px 5px 12px rgba(0, 0, 0, 0.14);
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+            padding-top: 15px;
+        }
+
+        .card-kontribusi {
+            position: absolute;
+            width: 492.28px;
+            height: 155px;
+            left: 647.34px;
+            top: 235px;
+            background: linear-gradient(123.27deg, #FFC06A -0.76%, #FFA62B 83.18%);
+            box-shadow: 0px 5px 12px rgba(0, 0, 0, 0.14);
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+            padding-top: 15px;
+        }
+
+        .card-icon {
+            margin-bottom: 4px;
+        }
+
+        .card-number {
+            font-family: 'Prompt';
+            font-weight: 700;
+            font-size: 32px;
+            line-height: 40px;
+        }
+
+        .card-label {
+            font-family: 'Poppins';
+            font-weight: 400;
+            font-size: 16px;
+            line-height: 24px;
+            opacity: 0.9;
+        }
+
+        /* --- SECTION: TENTANG ACTON --- */
+        .section-tentang {
+            position: absolute;
+            width: 1000px;
+            height: 250px;
+            left: 140px;
+            top: 411px;
+            background: #F8F8F8;
+            border-top: 5px solid #2F5AA8;
+            box-shadow: 0px 5px 12px rgba(0, 0, 0, 0.14);
+            border-radius: 12px;
+            padding: 15px 40px;
+        }
+
+        .section-title-center {
+            font-family: 'Prompt';
+            font-weight: 700;
+            font-size: 24px;
+            color: #2F5AA8;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .tentang-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            text-align: center;
+        }
+
+        .tentang-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .circle-icon-blue {
+            width: 73px;
+            height: 73px;
+            background: linear-gradient(141.99deg, #73AEED 18.49%, #3F70B9 92.19%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+
+        .circle-icon-orange {
+            width: 73px;
+            height: 73px;
+            background: linear-gradient(145.75deg, #FFA938 18.4%, #FF9413 74.46%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+
+        .col-title {
+            font-family: 'Prompt';
+            font-weight: 600;
+            font-size: 16px;
+            color: #305BA7;
+            margin-bottom: 8px;
+        }
+
+        .col-desc {
+            font-family: 'Poppins';
+            font-weight: 300;
+            font-size: 12px;
+            line-height: 21px;
+            color: #6B7280;
+            max-width: 260px;
+        }
+
+        /* --- SECTION: SOROTAN KONTRIBUSI --- */
+        .section-sorotan {
+            position: absolute;
+            width: 1000px;
+            height: 240px;
+            left: 140px;
+            top: 680px;
+            background: #F8F8F8;
+            border-top: 5px solid #2F5AA8;
+            box-shadow: 0px 5px 12px rgba(0, 0, 0, 0.14);
+            border-radius: 13.87px;
+            padding: 16px 48px;
+        }
+
+        .section-title-left {
+            font-family: 'Prompt';
+            font-weight: 700;
+            font-size: 24px;
+            color: #2F5AA8;
+            margin-bottom: 20px;
+        }
+
+        .kontribusi-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .kontribusi-item {
+            border-left: 3.5px solid #FFC06A;
+            padding-left: 16px;
+        }
+
+        .item-name {
+            font-family: 'Poppins';
+            font-weight: 600;
+            font-size: 16px;
+            color: #000000;
+            line-height: 24px;
+        }
+
+        .item-detail {
+            font-family: 'Poppins';
+            font-weight: 300;
+            font-size: 14px;
+            color: #6B7280;
+            line-height: 21px;
+        }
+
+        /* --- BOTTOM BUTTONS --- */
+        .bottom-actions {
+            position: absolute;
+            width: 100%;
+            top: 935px;
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .btn-mode-tamu {
+            width: 180px;
+            height: 45px;
+            background: #2F5AA8;
+            border-radius: 8px;
+            border: none;
+            font-family: 'Prompt';
+            font-weight: 800;
+            font-size: 16px;
+            color: #F8F8F8;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .btn-mode-tamu:hover {
+            background: #224380;
+        }
+
+        .btn-masuk-bottom {
+            width: 180px;
+            height: 45px;
+            background: #FFA62B;
+            border-radius: 8px;
+            border: none;
+            font-family: 'Prompt';
+            font-weight: 800;
+            font-size: 16px;
+            color: #F8F8F8;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .btn-masuk-bottom:hover {
+            background: #e59320;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard-page">
+
+        <header class="header-banner">
+            <div class="header-left">
+                <div class="logo-container">
+                    <img src="https://lh3.googleusercontent.com/d/ahPgEFOb9VOtA_uXbNXTcvc_driMNWi1" alt="Logo ACTON">
+                    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="24" cy="24" r="20" stroke="white" stroke-width="3" stroke-dasharray="4 2" />
+                        <path d="M24 11L33 28H15L24 11Z" stroke="white" stroke-width="3" stroke-linejoin="round" />
+                        <path d="M24 17V25" stroke="white" stroke-width="3" stroke-linecap="round" />
+                        <circle cx="24" cy="24" r="2" fill="white" />
+                        <path d="M34 14L39 11M39 11H35M39 11V15" stroke="white" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <h1 class="brand-name">ACTON</h1>
+            </div>
+            <button class="btn-masuk-header">Masuk</button>
+        </header>
+
+        <section class="hero-section">
+            <h2 class="main-title">Alumni Commitment Tracker for Nation</h2>
+            <p class="subtitle">“Track to Attract”</p>
+        </section>
+
+        <div class="card-alumni">
+            <div class="card-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+            </div>
+            <div class="card-number">12.847</div>
+            <div class="card-label">Alumni Terdaftar</div>
+        </div>
+
+        <div class="card-kontribusi">
+            <div class="card-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <polyline points="9 15 11 17 15 13"></polyline>
+                </svg>
+            </div>
+            <div class="card-number">8.532</div>
+            <div class="card-label">Kontribusi Terverifikasi</div>
+        </div>
+
+        <div class="section-tentang">
+            <h3 class="section-title-center">Tentang ACTON</h3>
+            <div class="tentang-grid">
+                <div class="tentang-col">
+                    <div class="circle-icon-blue">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <div class="col-title">Untuk Alumni</div>
+                    <div class="col-desc">Dokumentasikan kontribusi Anda kepada negara secara terstruktur</div>
+                </div>
+                <div class="tentang-col">
+                    <div class="circle-icon-orange">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="20" x2="18" y2="10"></line>
+                            <line x1="12" y1="20" x2="12" y2="4"></line>
+                            <line x1="6" y1="20" x2="6" y2="14"></line>
+                        </svg>
+                    </div>
+                    <div class="col-title">Untuk Administrator</div>
+                    <div class="col-desc">Evaluasi efektivitas program beasiswa dengan data akurat</div>
+                </div>
+                <div class="tentang-col">
+                    <div class="circle-icon-blue">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                            <polyline points="17 6 23 6 23 12"></polyline>
+                        </svg>
+                    </div>
+                    <div class="col-title">Untuk Masyarakat</div>
+                    <div class="col-desc">Lihat dampak nyata investasi pendidikan negara secara transparan</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-sorotan">
+            <h3 class="section-title-left">Sorotan Kontribusi Terbaru</h3>
+            <div class="kontribusi-list">
+                <div class="kontribusi-item">
+                    <div class="item-name">Prof. Mohammad Alvin</div>
+                    <div class="item-detail">Penelitian: AI untuk Kesehatan</div>
+                    <div class="item-detail">2026-04-30</div>
+                </div>
+                <div class="kontribusi-item">
+                    <div class="item-name">Dr. Rasya Pasha</div>
+                    <div class="item-detail">Penelitian: Reform Pajak Digital</div>
+                    <div class="item-detail">2026-05-01</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-actions">
+            <button class="btn-mode-tamu">Mode Tamu</button>
+            <button class="btn-masuk-bottom">Masuk</button>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
